@@ -1,5 +1,16 @@
 {
-  "version": null,
-  "publishedAt": null,
-  "packages": []
+  "version": "0.2.0",
+  "publishedAt": "2026-12-05",
+  "packages": [
+    {
+      "target": "mac-arm64",
+      "filename": "AppLab-0.2.0-mac-arm64.7z",
+      "bytes": 124331347
+    },
+    {
+      "target": "win-x64",
+      "filename": "AppLab-0.2.0-win-x64.7z",
+      "bytes": 123153971
+    }
+  ]
 }
