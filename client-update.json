@@ -1,0 +1,4 @@
+{
+  "manifest": "{\"product\":\"applab-desktop-update-v1\",\"version\":\"0.3.0\",\"packages\":[{\"target\":\"mac-arm64\",\"filename\":\"AppLab-0.3.0-mac-arm64.dmg\",\"bytes\":134475264,\"sha256\":\"e6795c7f5904e812e628b0702d985e97d1d6474749331939163a498f9c68a40e\",\"installerBytes\":134475264,\"installerSha256\":\"e6795c7f5904e812e628b0702d985e97d1d6474749331939163a498f9c68a40e\"},{\"target\":\"win-x64\",\"filename\":\"AppLab-0.3.0-win-x64.exe\",\"bytes\":125513015,\"sha256\":\"ff99dcca6bfbfb04ba11755be2c8d6d6bc4576516d1e1caa65af1a1d97c53d95\",\"installerBytes\":125513015,\"installerSha256\":\"ff99dcca6bfbfb04ba11755be2c8d6d6bc4576516d1e1caa65af1a1d97c53d95\",\"format\":\"inno-encrypted-v2\"}]}",
+  "signature": "U6Fah1cvkY8z1lbDHg7qmdyKON9IDvuAiy1z9ErD14EZ5+I3PEmOJh+OXMY4KOr03WBXG7e5HhPzm0MQ6dbHBg=="
+}
