@@ -1,23 +1,26 @@
 'use strict';
 
 const releaseRoot = 'https://github.com/zhaojianjun03/AppLab-Downloads/releases';
-const statusElement = document.querySelector('#version');
-const releaseLink = document.querySelector('#release-link');
+const statusElement = document.querySelector('#download-status');
 const platformLinks = new Map([
   ['win-x64', document.querySelector('#download-windows')],
   ['mac-arm64', document.querySelector('#download-mac')],
 ]);
 const platformPicker = document.querySelector('#other-downloads');
 const primaryLink = document.querySelector('#primary-download');
-const closingLink = document.querySelector('#closing-download');
+const downloadTriggers = [primaryLink];
 
-for (const link of [primaryLink, closingLink]) {
-  link.addEventListener('click', () => {
-    if (link.getAttribute('href').startsWith('#')) platformPicker.open = true;
+for (const link of downloadTriggers) {
+  link.addEventListener('click', event => {
+    if (!link.getAttribute('href').startsWith('#')) return;
+    event.preventDefault();
+    platformPicker.open = true;
+    platformPicker.scrollIntoView({block: 'center', behavior: 'instant'});
+    platformPicker.querySelector('summary').focus({preventScroll: true});
   });
 }
 document.addEventListener('click', event => {
-  if (![platformPicker, primaryLink, closingLink].some(element => element.contains(event.target))) {
+  if (![platformPicker, ...downloadTriggers].some(element => element.contains(event.target))) {
     platformPicker.open = false;
   }
 });
@@ -46,8 +49,12 @@ function validateRelease(release) {
 
   const targets = new Set();
   for (const item of packages) {
+    const base = item && ('AppLab-' + version + '-' + item.target);
+    const validFilename = item && (item.filename === base + '.7z'
+      || (item.target === 'mac-arm64' && item.filename === base + '.dmg')
+      || (item.target === 'win-x64' && item.filename === base + '.exe'));
     if (!item || !platformLinks.has(item.target) || targets.has(item.target)
-      || item.filename !== `AppLab-${version}-${item.target}.7z`
+      || !validFilename
       || !Number.isSafeInteger(item.bytes) || item.bytes <= 0) {
       throw new Error('无效的安装包信息');
     }
@@ -55,10 +62,10 @@ function validateRelease(release) {
   }
 }
 
-function packageSize(bytes) {
-  return new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 1})
-    .format(bytes / 1024 ** 2) + ' MiB';
+function packageExtension(filename) {
+  return '.' + filename.split('.').pop();
 }
+
 
 function currentPlatform() {
   const {userAgent, userAgentData, platform, maxTouchPoints} = navigator;
@@ -78,17 +85,26 @@ async function showRelease() {
     validateRelease(release);
 
     if (release.version === null) {
-      statusElement.textContent = '安装包待发布';
+      statusElement.textContent = '下载暂未开放';
+      statusElement.hidden = false;
       return;
     }
 
     const tag = encodeURIComponent(`v${release.version}`);
-    statusElement.textContent = `v${release.version} · ${release.publishedAt}`;
-    document.querySelector('.demo-version').textContent = `v${release.version}`;
-    document.querySelector('.release-inline').textContent = `v${release.version}`;
+    statusElement.textContent = '';
+    statusElement.hidden = true;
+    const macPackage = release.packages.find(item => item.target === 'mac-arm64');
+    const macFormat = macPackage && packageExtension(macPackage.filename);
+    document.querySelector('#mac-install-instruction').textContent = macFormat === '.dmg'
+      ? 'Mac：打开 DMG，将 AppLab 拖到「应用程序」。'
+      : 'Mac：解压下载文件后打开 DMG，将 AppLab 拖到「应用程序」。';
+    const windowsPackage = release.packages.find(item => item.target === 'win-x64');
+    document.querySelector('#windows-install-instruction').textContent = windowsPackage?.filename.endsWith('.exe')
+      ? 'Windows：运行 EXE，按提示安装。'
+      : 'Windows：解压下载文件后运行 EXE 安装程序。';
     for (const {target, filename, bytes} of release.packages) {
       const link = platformLinks.get(target);
-      link.querySelector('[data-package-status]').textContent = `.7z · ${packageSize(bytes)}`;
+      link.querySelector('[data-package-status]').textContent = '';
       link.href = `${releaseRoot}/download/${tag}/${encodeURIComponent(filename)}`;
       link.removeAttribute('aria-disabled');
     }
@@ -97,19 +113,14 @@ async function showRelease() {
       const isMac = selected.target === 'mac-arm64';
       const href = platformLinks.get(selected.target).href;
       primaryLink.href = href;
-      closingLink.href = href;
-      const label = isMac ? '下载 Mac 版' : '下载 Windows 版';
+      const label = isMac ? '下载 Mac 版 · Apple 芯片' : '下载 Windows 版';
       document.querySelector('#primary-label').textContent = label;
-      document.querySelector('#closing-label').textContent = label;
-      document.querySelector('#platform').textContent = isMac ? 'Apple 芯片 · macOS 13+' : 'Windows 11 · x64';
-      const size = document.querySelector('#package-size');
-      size.textContent = `· .7z · ${packageSize(selected.bytes)}`;
-      size.hidden = false;
+      document.querySelector('#platform-picker-label').textContent = '其他平台';
+
     }
-    releaseLink.href = `${releaseRoot}/tag/${tag}`;
-    releaseLink.hidden = false;
   } catch {
-    statusElement.textContent = '暂时无法读取发布信息，请刷新后重试。';
+    statusElement.textContent = '暂时无法读取下载信息，请刷新后重试。';
+    statusElement.hidden = false;
     for (const link of platformLinks.values()) {
       link.querySelector('[data-package-status]').textContent = '下载暂不可用';
     }
