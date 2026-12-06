@@ -9,6 +9,36 @@ const platformLinks = new Map([
 const platformPicker = document.querySelector('#other-downloads');
 const primaryLink = document.querySelector('#primary-download');
 const downloadTriggers = [primaryLink];
+const hoverPointer = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+let pointerInPicker = false;
+let pickerCloseTimer = null;
+
+function cancelPickerClose() {
+  clearTimeout(pickerCloseTimer);
+  pickerCloseTimer = null;
+}
+function closePickerSoon() {
+  cancelPickerClose();
+  pickerCloseTimer = setTimeout(() => {
+    pickerCloseTimer = null;
+    const focus = document.activeElement;
+    const keyboardInPicker = platformPicker.contains(focus) && focus.matches(':focus-visible');
+    if (!pointerInPicker && !keyboardInPicker) platformPicker.open = false;
+  }, 160);
+}
+platformPicker.addEventListener('pointerenter', event => {
+  if (event.pointerType !== 'mouse' || !hoverPointer.matches) return;
+  pointerInPicker = true;
+  cancelPickerClose();
+  platformPicker.open = true;
+});
+platformPicker.addEventListener('pointerleave', event => {
+  if (event.pointerType !== 'mouse') return;
+  pointerInPicker = false;
+  closePickerSoon();
+});
+platformPicker.addEventListener('focusin', cancelPickerClose);
+platformPicker.addEventListener('focusout', closePickerSoon);
 
 for (const link of downloadTriggers) {
   link.addEventListener('click', event => {
@@ -21,11 +51,13 @@ for (const link of downloadTriggers) {
 }
 document.addEventListener('click', event => {
   if (![platformPicker, ...downloadTriggers].some(element => element.contains(event.target))) {
+    cancelPickerClose();
     platformPicker.open = false;
   }
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || !platformPicker.open) return;
+  cancelPickerClose();
   const focusInPicker = platformPicker.contains(document.activeElement);
   platformPicker.open = false;
   if (focusInPicker) platformPicker.querySelector('summary').focus();
