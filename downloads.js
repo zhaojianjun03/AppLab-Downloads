@@ -82,8 +82,8 @@ function validateRelease(release) {
   const targets = new Set();
   for (const item of packages) {
     const base = item && ('AppLab-' + version + '-' + item.target);
-    const validFilename = item && (item.filename === base + '.7z'
-      || (item.target === 'mac-arm64' && item.filename === base + '.dmg')
+    const validFilename = item && (
+      (item.target === 'mac-arm64' && item.filename === base + '.dmg')
       || (item.target === 'win-x64' && item.filename === base + '.exe'));
     if (!item || !platformLinks.has(item.target) || targets.has(item.target)
       || !validFilename
@@ -93,11 +93,6 @@ function validateRelease(release) {
     targets.add(item.target);
   }
 }
-
-function packageExtension(filename) {
-  return '.' + filename.split('.').pop();
-}
-
 
 function currentPlatform() {
   const {userAgent, userAgentData, platform, maxTouchPoints} = navigator;
@@ -125,16 +120,7 @@ async function showRelease() {
     const tag = encodeURIComponent(`v${release.version}`);
     statusElement.textContent = '';
     statusElement.hidden = true;
-    const macPackage = release.packages.find(item => item.target === 'mac-arm64');
-    const macFormat = macPackage && packageExtension(macPackage.filename);
-    document.querySelector('#mac-install-instruction').textContent = macFormat === '.dmg'
-      ? 'Mac：打开 DMG，将 AppLab 拖到「应用程序」。'
-      : 'Mac：解压下载文件后打开 DMG，将 AppLab 拖到「应用程序」。';
-    const windowsPackage = release.packages.find(item => item.target === 'win-x64');
-    document.querySelector('#windows-install-instruction').textContent = windowsPackage?.filename.endsWith('.exe')
-      ? 'Windows：运行 EXE，按提示安装。'
-      : 'Windows：解压下载文件后运行 EXE 安装程序。';
-    for (const {target, filename, bytes} of release.packages) {
+    for (const {target, filename} of release.packages) {
       const link = platformLinks.get(target);
       link.querySelector('[data-package-status]').textContent = '';
       link.href = `${releaseRoot}/download/${tag}/${encodeURIComponent(filename)}`;
