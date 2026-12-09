@@ -2,7 +2,8 @@
 
 // All state is local and disposable. No network, filesystem or device APIs.
 const $ = id => document.getElementById(id);
-let connected = true, installed = false, enabled = true, paused = false, motion = false, activeView = 'logs';
+let connected = true, installed = false, enabled = true, paused = false, motion = false;
+let activeView = document.querySelector('[data-view][aria-pressed="true"]').dataset.view;
 let sequence = 5, streamTimer = null;
 // Public preview content is deliberately unrelated to any project or technology stack.
 const examples = [
@@ -118,7 +119,14 @@ $('toggle-plugin').addEventListener('click',()=>{enabled=!enabled;renderPlugin()
 $('remove-plugin').addEventListener('click',()=>{installed=false;renderPlugin();});
 $('show-config').addEventListener('click',()=>{const shown=$('config').hidden;$('config').hidden=!shown;$('show-config').textContent=shown?'收起示例配置':'查看示例配置';});
 window.addEventListener('message',e=>{
-  if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='applab-demo-settings')return;
+  if(e.source!==parent||e.origin!==location.origin)return;
+  if(e.data?.type==='applab-demo-open-performance'){
+    const entry=document.querySelector('[data-view="performance"]');
+    select(entry.dataset.view);
+    entry.focus({preventScroll:true});
+    return;
+  }
+  if(e.data?.type!=='applab-demo-settings')return;
   document.documentElement.dataset.theme=e.data.theme==='dark'?'dark':'light';
   motion=Boolean(e.data.motion);syncStream();
 });
@@ -286,4 +294,4 @@ function syncStream() {
 }
 document.addEventListener('visibilitychange',syncStream);
 const performanceDemo = createPerformanceDemo();
-renderConnection();renderPlugin();select('logs');
+renderConnection();renderPlugin();select(activeView);

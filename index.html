@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#ffffff">
 <title>AppLab — iOS App 桌面调试工作台</title>
 <link rel="icon" href="./assets/icon.png">
-  <link rel="stylesheet" href="./styles.css?v=release-note">
-  <script src="./appearance.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=performance-feature">
+  <script src="./appearance.js?v=performance-feature" defer></script>
   <script src="./downloads.js?v=platform-hover" defer></script>
 </head>
 <body>
@@ -47,7 +47,7 @@
  <div class="product-stage">
  <div class="stage-label"><span><i aria-hidden="true"></i>AppLab / 桌面调试工作台</span><span>交互演示 · 示例数据</span></div>
  <div class="client-card">
-  <iframe id="client-demo" src="./assets/client-demo.html?v=performance" title="AppLab 交互演示：示例连接和数据，不连接真实设备" loading="eager" sandbox="allow-scripts allow-same-origin allow-downloads"></iframe>
+  <iframe id="client-demo" src="./assets/client-demo.html?v=performance-home" title="AppLab 交互演示：示例连接和数据，不连接真实设备" loading="eager" sandbox="allow-scripts allow-same-origin allow-downloads"></iframe>
  </div>
  </div>
  <figcaption class="demo-caption" id="preview-caption"><span>示例连接与数据 · 不连接真实设备</span><span class="caption-hint"><svg aria-hidden="true"><use href="#north"/></svg>点击左侧，探索工作台</span></figcaption>
@@ -56,14 +56,25 @@
 </section>
 
 <section class="features" id="features" aria-labelledby="features-title">
- <div class="section-head"><div><p class="section-kicker">从运行信息，到项目操作</p><h2 id="features-title">调试工具，<br>跟着项目走。</h2></div><p>工作台负责连接和日志。<br>项目插件带来对应 App 的调试页面与操作。</p></div>
+ <div class="section-head"><div><p class="section-kicker">从运行信息，到项目操作</p><h2 id="features-title">调试工具，<br>跟着项目走。</h2></div><p>工作台内置 App 日志和性能监控。<br>项目插件带来对应 App 的调试页面与操作。</p></div>
  <div class="feature-grid">
   <article class="feature"><span class="feature-index">01 / 日志</span><div class="feature-content"><div><h3>查看 App 上报的日志</h3><p>按原文查看日志，支持搜索、复制与导出，长内容自动换行。</p></div><div class="mini-log" aria-hidden="true"><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div></div></div></article>
   <article class="feature"><span class="feature-index">02 / 项目工具</span><div class="feature-content"><div><h3>按项目扩展调试工具</h3><p>导入与 App 匹配的项目插件，使用它提供的调试页面和操作。插件可单独更新。</p></div><div class="plugin-art" aria-hidden="true"><div class="plug-block back"><svg><use href="#plug"/></svg></div><div class="plug-block front"><svg><use href="#plug"/></svg></div></div></div></article>
+  <article class="feature">
+   <span class="feature-index">03 / 性能监控</span>
+   <div class="feature-content">
+    <div><h3><a id="open-performance-demo" href="#client-demo">实时查看 App 性能</a></h3><p>跟踪 CPU、内存、帧率和主线程延迟，悬停查看每秒采样。</p></div>
+    <svg class="mini-performance" viewBox="0 0 120 62" aria-hidden="true">
+     <path class="mini-performance-grid" d="M4 16h112M4 31h112M4 46h112"/>
+     <polyline class="mini-performance-trace" points="4,20 18,18 31,20 44,17 56,20 67,43 78,28 91,21 104,18 116,20"/>
+     <circle class="mini-performance-point" cx="67" cy="43" r="3"/>
+    </svg>
+   </div>
+  </article>
  </div>
 </section>
 <section class="collaboration" aria-labelledby="collaboration-title">
- <div class="collab-copy"><p class="section-kicker">03 / MCP · AI 协作</p><h2 id="collaboration-title">让 AI 助手，<br>用上 App 的调试能力。</h2><p>配置支持 MCP 的 AI 助手，查询工作台状态和已接收的日志，调用项目插件开放的工具。</p></div>
+ <div class="collab-copy"><p class="section-kicker">04 / MCP · AI 协作</p><h2 id="collaboration-title">让 AI 助手，<br>用上 App 的调试能力。</h2><p>配置支持 MCP 的 AI 助手，查询工作台状态和已接收的日志，调用项目插件开放的工具。</p></div>
  <div class="collab-visual"><div class="agent-bridge" aria-label="iOS App 连接 AppLab 工作台，再通过 MCP 与 AI 助手协作">
   <div class="bridge-item"><div class="bridge-node device-node"><svg viewBox="0 0 28 36" fill="none" aria-hidden="true"><rect x="5" y="2" width="18" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M11 6h6M12 30h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><span>iOS App</span></div>
   <div class="bridge-line"><span>项目接入</span></div>

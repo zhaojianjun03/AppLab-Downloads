@@ -34,6 +34,9 @@ themeButton.addEventListener('click',()=>{
   try {localStorage.setItem(themeKey,theme);} catch {}
   applyTheme();
 });
+document.getElementById('open-performance-demo').addEventListener('click',()=>{
+  demo.contentWindow?.postMessage({type:'applab-demo-open-performance'},location.origin);
+});
 demo.addEventListener('load',updateDemo);
 reduceMotion.addEventListener('change',syncMotion);
 document.addEventListener('visibilitychange',syncMotion);
