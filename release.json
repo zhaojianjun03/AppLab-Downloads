@@ -1,16 +1,16 @@
 {
-  "version": "0.3.1",
-  "publishedAt": "2026-12-07",
+  "version": "0.3.2",
+  "publishedAt": "2026-12-09",
   "packages": [
     {
       "target": "mac-arm64",
-      "filename": "AppLab-0.3.1-mac-arm64.dmg",
-      "bytes": 134475264
+      "filename": "AppLab-0.3.2-mac-arm64.dmg",
+      "bytes": 134472704
     },
     {
       "target": "win-x64",
-      "filename": "AppLab-0.3.1-win-x64.exe",
-      "bytes": 125513099
+      "filename": "AppLab-0.3.2-win-x64.exe",
+      "bytes": 125519155
     }
   ]
 }
