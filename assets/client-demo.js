@@ -18,6 +18,10 @@ function logText(payload) {
 }
 let logs = examples.map((payload,i) => ({seq:i+1,time:'10:24:0'+i,payload}));
 const exclusions = [];
+$('demo-refresh').addEventListener('click', () => {
+  $('demo-result').hidden = false;
+  $('demo-result').scrollIntoView({block:'nearest',container:'nearest'});
+});
 function select(view) {
   if (view !== activeView) document.querySelector('main').scrollTop = 0;
   activeView = view;
@@ -44,7 +48,11 @@ $('connect-form').addEventListener('submit', e => {
   renderConnection();
 });
 function renderConnection() {
-  $('connection-state').textContent = connected ? '示例连接' : '未连接';
+  const dot = $('connection-state');
+  dot.classList.toggle('online',connected);
+  const home = dot.closest('button');
+  home.title = 'App 调试 · ' + (connected ? '已连接' : '未连接');
+  home.setAttribute('aria-label',home.title);
   $('home-title').textContent = connected ? '示例 App 已连接' : '连接 App，开始调试';
   $('home-description').textContent = connected ? '可以查看 App 日志和性能监控。需要项目功能时，可导入对应插件。' : '连接后可以查看 App 信息、日志和性能监控。';
   $('connect-button').textContent = connected ? '断开示例连接' : '连接 App';
