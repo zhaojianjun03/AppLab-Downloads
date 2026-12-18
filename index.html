@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="AppLab 是 iOS App 的桌面调试工作台。连接已接入的 App，查看运行日志，按需使用项目插件和 MCP 工具。">
+<meta name="description" content="AppLab 是 iOS App 的桌面调试工作台。通过 USB 调试 iPhone，或通过 Wi-Fi 连接已接入的 App，查看日志和性能数据。">
 <meta name="theme-color" content="#ffffff">
 <title>AppLab — iOS App 桌面调试工作台</title>
 <link rel="icon" href="./assets/icon.png">
@@ -34,13 +34,12 @@
 <main>
 <section class="hero" id="download" aria-labelledby="hero-title">
  <div class="hero-top">
-  <div class="hero-copy"><p class="eyebrow">iOS App 桌面调试工作台</p><h1 id="hero-title"><span class="title-line">连接 iOS App，</span><span class="title-line quiet">在电脑上调试。</span></h1><p class="hero-description">查看日志、使用项目工具，与 AI 助手协作。</p>
+  <div class="hero-copy"><p class="eyebrow">iOS App 桌面调试工作台</p><h1 id="hero-title"><span class="title-line">连接 iPhone，</span><span class="title-line quiet">在电脑上调试。</span></h1><p class="hero-description">用 USB 操作真机，或用 Wi-Fi 查看 App 日志与性能。</p>
    <div class="hero-actions">
     <a class="pill" id="primary-download" href="#other-downloads"><span id="primary-label">获取 AppLab</span><svg aria-hidden="true"><use href="#down"/></svg></a>
     <details class="other-downloads" id="other-downloads"><summary><span id="platform-picker-label">其他平台</span><svg aria-hidden="true"><use href="#down"/></svg></summary><div class="other-menu"><a id="download-mac" aria-disabled="true"><svg aria-hidden="true"><use href="#mac"/></svg><span>Mac · Apple 芯片<small>macOS 13 及以上</small><small data-package-status></small></span></a><a id="download-windows" aria-disabled="true"><svg aria-hidden="true"><use href="#win"/></svg><span>Windows · x64<small>Windows 11</small><small data-package-status></small></span></a><p class="platform-note">当前 Mac 安装包仅支持 Apple 芯片。</p></div></details>
    </div>
    <p id="download-status" class="download-status" role="status" hidden></p>
-   <p class="download-status"><a href="https://github.com/zhaojianjun03/AppLab-Downloads/releases/tag/v0.3.2">v0.3.2 更新说明</a> · 新增内置性能监控，支持实时趋势、悬停读数和分级告警。</p>
 
   </div>
 <figure class="product" aria-labelledby="preview-caption">
@@ -56,7 +55,7 @@
 </section>
 
 <section class="features" id="features" aria-labelledby="features-title">
- <div class="section-head"><div><p class="section-kicker">从运行信息，到项目操作</p><h2 id="features-title">调试工具，<br>跟着项目走。</h2></div><p>工作台内置 App 日志和性能监控。<br>项目插件带来对应 App 的调试页面与操作。</p></div>
+ <div class="section-head"><div><p class="section-kicker">真机调试与 App 调试</p><h2 id="features-title">两种方式，<br>按需连接。</h2></div><p>USB 真机调试支持查看控件、截图标注、录屏和操作回放。<br>下面介绍 App 调试的日志、性能监控、项目插件和 MCP 工具。</p></div>
  <div class="feature-grid">
   <article class="feature"><span class="feature-index">01 / 日志</span><div class="feature-content"><div><h3>查看 App 上报的日志</h3><p>按原文查看日志，支持搜索、复制与导出，长内容自动换行。</p></div><div class="mini-log" aria-hidden="true"><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div></div></div></article>
   <article class="feature"><span class="feature-index">02 / 项目工具</span><div class="feature-content"><div><h3>按项目扩展调试工具</h3><p>导入与 App 匹配的项目插件，使用它提供的调试页面和操作。插件可单独更新。</p></div><div class="plugin-art" aria-hidden="true"><div class="plug-block back"><svg><use href="#plug"/></svg></div><div class="plug-block front"><svg><use href="#plug"/></svg></div></div></div></article>
@@ -83,7 +82,7 @@
   <div class="bridge-item"><div class="bridge-node agent-node"><svg aria-hidden="true"><use href="#code"/></svg></div><span>AI 助手</span></div>
  </div><div class="tool-scope"><span>可查询</span><p>工作台状态 · 已接收的日志</p><span>可调用</span><p>项目插件开放的工具</p></div><p class="diagram-note">协作流程示意 · 需完成项目接入与 MCP 配置</p></div>
 </section>
-<section class="getting-started reveal" id="start" aria-labelledby="start-title"><div class="steps-intro"><p class="section-kicker">安装与连接</p><h2 id="start-title">连接前，<br>先准备好调试 App。</h2><p>需使用已接入 AppLab 的 iOS 调试 App。<br>手机与电脑网络互通，App 保持在前台。</p></div><ol class="step-list"><li class="step"><span class="step-number">01</span><div><h3>安装桌面客户端</h3><p><span id="mac-install-instruction">Mac：打开 DMG，将 AppLab 拖到「应用程序」。</span><br><span id="windows-install-instruction">Windows：运行 EXE，按提示安装。</span></p></div></li><li class="step"><span class="step-number">02</span><div><h3>配对 iOS App</h3><p>在 App 的调试入口启动 AppLab 服务。<br>在电脑端输入手机显示的 IP 和四位配对码，连接后查看日志。</p></div></li><li class="step"><span class="step-number">03</span><div><h3>按需安装项目插件</h3><p>需要项目调试工具时，在「插件管理」导入对应的 .wbplugin。<br>若 App 随附插件，也可配对后点击「从 App 获取插件」并确认导入。</p></div></li><li class="step"><span class="step-number">04</span><div><h3>按需接入 AI 助手</h3><p>在 AppLab 的「MCP 接入」复制配置，交给支持本地 MCP 的 AI 助手。<br>配置后让它查询工作台状态，确认接入成功。</p></div></li></ol></section>
+<section class="getting-started reveal" id="start" aria-labelledby="start-title"><div class="steps-intro"><p class="section-kicker">安装与连接</p><h2 id="start-title">安装后，<br>选择调试方式。</h2><p>真机调试和 App 调试可独立使用。<br>只有 App 调试需要项目接入和配对码。</p></div><ol class="step-list"><li class="step"><span class="step-number">01</span><div><h3>安装桌面客户端</h3><p>安装时请按提示输入安装包密码。<br><span id="mac-install-instruction">Mac：打开 DMG，将 AppLab 拖到「应用程序」。</span><br><span id="windows-install-instruction">Windows：运行 EXE，按提示安装。</span></p></div></li><li class="step"><span class="step-number">02</span><div><h3>真机调试 · USB</h3><p>用数据线连接 iPhone，解锁并信任电脑。打开「真机调试」，等待自动识别设备。<br>安装测试 IPA 无需 WDA。查看画面和操作手机需预装可用的 WDA Runner，再点击「启动调试」。<br>Windows 需有 Apple USB 驱动和通信服务。Windows 版暂不支持在 iOS 17.0 至 17.4.0（含）上启动 WDA 调试。</p></div></li><li class="step"><span class="step-number">03</span><div><h3>App 调试 · Wi-Fi</h3><p>让手机与电脑处于互通的局域网。在已接入 AppLab 的 App 中开启工作台，保持 App 在前台。<br>在电脑的「App 调试」中输入手机显示的 IP 和四位配对码，点击「连接 App」。</p></div></li><li class="step"><span class="step-number">04</span><div><h3>App 调试 · 可选插件</h3><p>需要项目调试工具时，在「插件管理」导入对应的 .wbplugin。<br>若 App 随附插件，也可配对后点击「从 App 获取插件」并确认导入。</p></div></li><li class="step"><span class="step-number">05</span><div><h3>App 调试 · 可选 AI 助手</h3><p>在 AppLab 的「MCP 接入」复制配置，交给支持本地 MCP 的 AI 助手。<br>配置后让它查询工作台状态，确认接入成功。</p></div></li></ol></section>
 
 </main>
 
